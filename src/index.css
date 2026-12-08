@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #FFFDF7;
+    color: #132A2E;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom sleek scrollbar for booth studio panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(19, 42, 46, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 148, 136, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 148, 136, 0.45);
+}
+
+/* CodeMirror custom line highlight classes */
+.cm-highlighted-line {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  border-left: 3px solid #F59E0B;
+}
+
+.cm-modified-line {
+  background-color: rgba(13, 148, 136, 0.12) !important;
+}

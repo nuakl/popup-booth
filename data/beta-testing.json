@@ -1,0 +1,70 @@
+{
+  "sessions": {
+    "sess_mwvr64r1_9rr3v": {
+      "sessionId": "sess_mwvr64r1_9rr3v",
+      "startedAt": "2026-11-25T06:38:52.045Z",
+      "language": "id",
+      "interactionSeconds": 130,
+      "customizationsCount": 19,
+      "aiRequestsCount": 0,
+      "successfulCodeApplies": 0,
+      "usedAdvancedMode": true,
+      "tutorialsCompleted": 0,
+      "highestLevelReached": 1,
+      "highestScore": 645
+    },
+    "sess_mwvrfhmg_3qs3i": {
+      "sessionId": "sess_mwvrfhmg_3qs3i",
+      "startedAt": "2026-11-25T06:46:08.632Z",
+      "language": "id",
+      "interactionSeconds": 180,
+      "customizationsCount": 0,
+      "aiRequestsCount": 0,
+      "successfulCodeApplies": 0,
+      "usedAdvancedMode": false,
+      "tutorialsCompleted": 0,
+      "highestLevelReached": 1,
+      "highestScore": 0
+    },
+    "sess_mwvrljw0_wlwvt": {
+      "sessionId": "sess_mwvrljw0_wlwvt",
+      "startedAt": "2026-11-25T06:50:51.504Z",
+      "language": "id",
+      "interactionSeconds": 180,
+      "customizationsCount": 0,
+      "aiRequestsCount": 1,
+      "successfulCodeApplies": 0,
+      "usedAdvancedMode": false,
+      "tutorialsCompleted": 0,
+      "highestLevelReached": 1,
+      "highestScore": 1425
+    },
+    "sess_mwvrpkfn_umytu": {
+      "sessionId": "sess_mwvrpkfn_umytu",
+      "startedAt": "2026-11-25T06:53:58.835Z",
+      "language": "id",
+      "interactionSeconds": 120,
+      "customizationsCount": 0,
+      "aiRequestsCount": 0,
+      "successfulCodeApplies": 0,
+      "usedAdvancedMode": false,
+      "tutorialsCompleted": 0,
+      "highestLevelReached": 1,
+      "highestScore": 1485
+    },
+    "sess_mwvrsjz9_cbchp": {
+      "sessionId": "sess_mwvrsjz9_cbchp",
+      "startedAt": "2026-11-25T06:56:18.213Z",
+      "language": "id",
+      "interactionSeconds": 125,
+      "customizationsCount": 0,
+      "aiRequestsCount": 1,
+      "successfulCodeApplies": 0,
+      "usedAdvancedMode": false,
+      "tutorialsCompleted": 0,
+      "highestLevelReached": 1,
+      "highestScore": 125
+    }
+  },
+  "feedbacks": []
+}

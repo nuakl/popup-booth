@@ -1,0 +1,6 @@
+{
+  "name": "iSTTS Tropical CodeQuest",
+  "description": "Interactive 2D Tropical Platformer Game & AI Coding Mentor playground for the Informatika iSTTS promotional booth.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
