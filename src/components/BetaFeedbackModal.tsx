@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart3, CheckCircle2, Download, Star, X } from 'lucide-react';
-import { fetchBetaSummary, submitBetaFeedback } from '../services/betaService';
+import { exportBetaCsv, fetchBetaSummary, submitBetaFeedback } from '../services/betaService';
 import type {
   BetaFeedbackRatings,
   BetaSessionRecord,
@@ -81,14 +81,14 @@ export const BetaFeedbackModal: React.FC<BetaFeedbackModalProps> = ({
             <p className="text-sm text-[#132A2E]/70 mt-0.5">{copy.betaSubtitle}</p>
           </div>
           <div className="flex items-center gap-2">
-            <a
-              href="/api/beta/export.csv"
-              download="istts_booth_beta_testing.csv"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#0D9488] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+            <button
+              type="button"
+              onClick={() => exportBetaCsv(currentSession)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F766E] hover:bg-[#0D9488] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>{copy.exportCsv}</span>
-            </a>
+            </button>
             <button
               type="button"
               onClick={onClose}
@@ -103,7 +103,7 @@ export const BetaFeedbackModal: React.FC<BetaFeedbackModalProps> = ({
         {/* Inspirational Closing Banner */}
         <div className="mt-4 p-4 rounded-2xl bg-[#E6F4F1] border border-[#0D9488]/25 flex items-center gap-3.5">
           <img
-            src="/assets/aistudio/image_ed8e264f.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/image_ed8e264f.png`}
             alt="Maskot Robot Eagle Informatika iSTTS"
             className="w-12 h-12 rounded-xl object-contain bg-white border border-[#0D9488]/20 p-0.5 shrink-0"
           />

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iSTTS Tropical CodeQuest — Game & AI Coding Playground</title>
+    <meta name="description" content="Mainkan game platformer tropis, ubah kode JavaScript secara langsung, dan belajar bersama AI Coding Mentor di booth Informatika iSTTS." />
+    <meta property="og:title" content="iSTTS Tropical CodeQuest — Game & AI Coding Playground" />
+    <meta property="og:description" content="Your Code. Your Imagination. Your Future. Ciptakan game kamu sendiri dengan kode dan AI bersama Informatika iSTTS." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-Db17HSh1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-i9kZzUSa.css">
+  </head>
+  <body class="bg-[#FFFDF7] text-[#132A2E] antialiased selection:bg-[#0D9488]/20 selection:text-[#0F766E]">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;color:#0F766E;padding:24px;text-align:center;">
+        <div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:8px;">iSTTS Tropical CodeQuest</div>
+          <div style="font-size:14px;opacity:0.8;">Memuat permainan dan studio kode...</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function redirectToDocsIfUnbuilt() {
+          var isUnbuilt = Boolean(document.querySelector('script[src="/src/main.tsx"]'));
+          if (!isUnbuilt || window.__ISTTS_APP_MOUNTED__) return;
+          if (window.location.pathname.indexOf('/docs/') !== -1) return;
+          var target = './docs/' + window.location.search + window.location.hash;
+          window.location.replace(target);
+        }
+
+        window.__handleMainTsxError = function () {
+          redirectToDocsIfUnbuilt();
+        };
+
+        // Fallback safety check for static hosts where module load silently stalls
+        if (
+          window.location.hostname.indexOf('github.io') !== -1 ||
+          window.location.protocol === 'file:'
+        ) {
+          window.setTimeout(redirectToDocsIfUnbuilt, 1200);
+        }
+      })();
+    </script>
+  </body>
+</html>

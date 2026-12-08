@@ -23,14 +23,22 @@ export async function askAiMentor(params: {
       body: JSON.stringify(params),
     });
 
-    if (!res.ok) {
-      try {
-        const errBody = (await res.json()) as { error?: string };
-        if (typeof errBody.error === 'string' && errBody.error.trim()) {
-          fallbackReason = errBody.error.trim();
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      if (res.status === 404 || res.status === 405 || !contentType.includes('application/json')) {
+        fallbackReason =
+          params.language === 'id'
+            ? 'Mode Demo Offline aktif (berjalan di hosting statis tanpa server backend).'
+            : 'Offline Demo Mode active (running on static hosting without a backend server).';
+      } else {
+        try {
+          const errBody = (await res.json()) as { error?: string };
+          if (typeof errBody.error === 'string' && errBody.error.trim()) {
+            fallbackReason = errBody.error.trim();
+          }
+        } catch {
+          // ignore JSON parse failure
         }
-      } catch {
-        // ignore JSON parse failure
       }
       throw new Error(fallbackReason || `HTTP ${res.status}`);
     }

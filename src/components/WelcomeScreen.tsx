@@ -3,6 +3,10 @@ import { ArrowRight, Code2, Gamepad2, Globe, Sparkles } from 'lucide-react';
 import { IsttsLogo } from './IsttsLogo';
 import type { Language } from '../types/game';
 import { UI_COPY } from '../i18n/translations';
+import heroExplorerImg from '../assets/images/hero_island_explorer_1795588344959.jpg';
+import tropicalIslandImg from '../assets/images/tropical_welcome_island_1795588344811.jpg';
+
+const ROBOT_EAGLE_IMG = `${import.meta.env.BASE_URL}assets/aistudio/image_ed8e264f.png`;
 
 interface WelcomeScreenProps {
   language: Language;
@@ -107,7 +111,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
             <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#132A2E]/10">
               <img
-                src="/src/assets/images/hero_island_explorer_1795588344959.jpg"
+                src={heroExplorerImg}
                 alt="Tropical Explorer Hero Mascot"
                 referrerPolicy="no-referrer"
                 className="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#FEF3C7]"
@@ -124,7 +128,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
             <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#132A2E]/10">
               <img
-                src="/assets/aistudio/image_ed8e264f.png"
+                src={ROBOT_EAGLE_IMG}
                 alt="Maskot Robot Eagle Informatika iSTTS"
                 className="w-14 h-14 rounded-xl object-contain p-0.5 shrink-0 bg-white border border-[#132A2E]/10"
               />
@@ -144,7 +148,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <div className="lg:col-span-6 flex">
           <div className="relative w-full rounded-3xl overflow-hidden border border-[#132A2E]/12 bg-[#E6F4F1] shadow-sm min-h-[340px]">
             <img
-              src="/src/assets/images/tropical_welcome_island_1795588344811.jpg"
+              src={tropicalIslandImg}
               alt="Tropical Island Platformer World Artwork"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"

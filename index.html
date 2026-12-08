@@ -14,7 +14,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-[#FFFDF7] text-[#132A2E] antialiased selection:bg-[#0D9488]/20 selection:text-[#0F766E]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;color:#0F766E;padding:24px;text-align:center;">
+        <div>
+          <div style="font-size:20px;font-weight:700;margin-bottom:8px;">iSTTS Tropical CodeQuest</div>
+          <div style="font-size:14px;opacity:0.8;">Memuat permainan dan studio kode...</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function redirectToDocsIfUnbuilt() {
+          var isUnbuilt = Boolean(document.querySelector('script[src="/src/main.tsx"]'));
+          if (!isUnbuilt || window.__ISTTS_APP_MOUNTED__) return;
+          if (window.location.pathname.indexOf('/docs/') !== -1) return;
+          var target = './docs/' + window.location.search + window.location.hash;
+          window.location.replace(target);
+        }
+
+        window.__handleMainTsxError = function () {
+          redirectToDocsIfUnbuilt();
+        };
+
+        // Fallback safety check for static hosts where module load silently stalls
+        if (
+          window.location.hostname.indexOf('github.io') !== -1 ||
+          window.location.protocol === 'file:'
+        ) {
+          window.setTimeout(redirectToDocsIfUnbuilt, 1200);
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx" onerror="window.__handleMainTsxError && window.__handleMainTsxError()"></script>
   </body>
 </html>

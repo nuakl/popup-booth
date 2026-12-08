@@ -121,7 +121,7 @@ export const AIMentorPanel: React.FC<AIMentorPanelProps> = ({
             }`}
           >
             <img
-              src="/assets/aistudio/image_ed8e264f.png"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/image_ed8e264f.png`}
               alt="Maskot Robot Eagle AI Coding Mentor iSTTS"
               className="w-full h-full object-contain"
             />

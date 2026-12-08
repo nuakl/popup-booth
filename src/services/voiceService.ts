@@ -9,6 +9,7 @@ class VoiceService {
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private currentAudio: HTMLAudioElement | null = null;
   private audioCancelFlag = false;
+  private serverTtsUnavailable = false;
   private enabled = true;
   private paused = false;
 
@@ -109,6 +110,7 @@ class VoiceService {
     lang: Language,
     callbacks?: VoiceCallbacks
   ): Promise<boolean> {
+    if (this.serverTtsUnavailable) return false;
     const chunks = this.splitIntoChunks(text, 175);
     if (!chunks.length) return false;
 
@@ -136,6 +138,9 @@ class VoiceService {
         };
         audio.onerror = () => {
           this.currentAudio = null;
+          if (!playedAny) {
+            this.serverTtsUnavailable = true;
+          }
           resolve(false);
         };
         audio.play().catch(() => {

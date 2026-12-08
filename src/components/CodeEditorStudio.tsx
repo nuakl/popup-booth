@@ -327,7 +327,7 @@ export const CodeEditorStudio: React.FC<CodeEditorStudioProps> = ({
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <img
-                src="/assets/aistudio/image_ed8e264f.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/image_ed8e264f.png`}
                 alt="iSTTS Robot Eagle Mentor"
                 className="w-11 h-11 rounded-xl object-contain bg-white border border-amber-200 p-0.5 shrink-0"
               />
